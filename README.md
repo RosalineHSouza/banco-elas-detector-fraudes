@@ -154,11 +154,27 @@ Os resultados do DummyClassifier demonstram que uma elevada acurácia, isoladame
 
 #### Validação cruzada
 
-Para reduzir a dependência de uma única divisão entre treinamento e teste, foi aplicada a técnica de validação cruzada estratificada em cinco divisões (Stratified K-Fold).
+Para reduzir a dependência de uma única divisão entre treinamento e teste, foi aplicada a técnica de validação cruzada estratificada em cinco divisões (Stratified K-Fold), utilizando todos os dados limpos.
 
-A equipe comparou os resultados da Árvore de Decisão e da Random Forest, considerando especialmente a precisão e o recall.
+| Modelo | Precisão média | Recall médio |
+|---|---:|---:|
+| Árvore de Decisão | 92,02% | 90,18% |
+| Random Forest | 93,10% | 80,73% |
 
-Também foi avaliada a contribuição do atributo temporal criado durante a análise exploratória.
+A Árvore de Decisão apresentou um recall médio aproximadamente 9,45 pontos percentuais superior ao da Random Forest, com uma pequena diferença de precisão.
+
+#### Impacto da engenharia de atributos
+
+A contribuição da variável `hora_do_dia` foi avaliada mediante a comparação da Árvore de Decisão com e sem esse atributo, mantendo as mesmas condições experimentais.
+
+| Configuração | Recall médio |
+|---|---:|
+| Árvore sem hora_do_dia | 26,73% |
+| Árvore com hora_do_dia | 90,18% |
+
+A inclusão do atributo proporcionou um aumento de 63,45 pontos percentuais no recall médio, multiplicando por aproximadamente 3,37 a capacidade de identificação de fraudes medida por esse indicador.
+
+Os resultados evidenciam a importância da análise exploratória e da engenharia de atributos para o desempenho do modelo.
 
 ### 🏆 Escolha do modelo oficial
 
